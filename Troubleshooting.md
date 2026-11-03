@@ -97,6 +97,6 @@ Windows records the crash, with the exception and stack trace, in **Event Viewer
 |---|---|
 | After installing a new version, the old one still seems to run (two timers, double updates) | The old version's `Stop` didn't stop everything. Stop timers, threads and connections, and unsubscribe from events, in `Stop` |
 | The app lost its settings | Its `id` changed: that makes it a different app. Keep the `id` forever |
-| Your app isn't on Add apps | Check the release: tag `<id>-v<version>`, files `<id>.knobapp` and `<id>.app.json` named after the app's `id`, and not a draft or pre-release. Then click Add apps' refresh button |
+| Your app isn't on Add apps | Check the release: files `<id>-<version>.knobapp` and `<id>-<version>.app.json`, named after the app's `id` and `version`, and not a draft or pre-release. Then click Add apps' refresh button |
 | "The download is "x", not the app the list shows ("y")." | The `.knobapp`'s `app.json` has a different `id` from the file name. Name the release files after the app's `id` |
-| Add apps shows the old version | Its `version` in `<id>.app.json` isn't higher than the last one. Versions are compared as numbers (`1.10.0` is newer than `1.9.0`) |
+| Add apps shows the old version | The new version's files aren't in the app's release, or the version in their names isn't higher than the last one. Versions are compared as numbers (`1.10.0` is newer than `1.9.0`) |

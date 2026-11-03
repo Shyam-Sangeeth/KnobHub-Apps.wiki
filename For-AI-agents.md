@@ -427,10 +427,13 @@ More examples: `hub/Plugins/Counter` (smallest), `hub/Plugins/Displays` (cards, 
    `dotnet build KnobHub\hub\KnobHub\KnobHub.csproj` (needs PlatformIO at `%USERPROFILE%\.platformio` and MinGW gcc at
    `%USERPROFILE%\.mingw64\bin`, for the knob preview), run `KnobHub\hub\KnobHub\bin\Debug\net10.0-windows10.0.19041.0\KnobHub.exe`.
 4. **Check the log:** `%LOCALAPPDATA%\KnobHub\knobhub.log` (exceptions with stack traces, missing icons, `Host.Log`).
-5. **Publish** (only when asked): GitHub release in a public repository, tag `<id>-v<version>`, assets
-   `<id>.knobapp` and `<id>.app.json` (copy of `app.json`), not draft, not pre-release. Users add the repository in
-   Add apps' **From GitHub** box. Example:
-   `gh release create myapp-v1.0.0 myapp.knobapp myapp.app.json --repo owner/repo --title "My App 1.0.0" --notes "<description>"`.
+5. **Publish** (only when asked): one GitHub release per app in a public repository, tagged with the app's `id`,
+   not draft, not pre-release. Each version is two assets in it: `<id>-<version>.knobapp` and `<id>-<version>.app.json`
+   (copy of `app.json`; `<version>` equal to its `version`). Add apps lists the newest version of each app. Users add
+   the repository in Add apps' **From GitHub** box. First version:
+   `gh release create myapp myapp-1.0.0.knobapp myapp-1.0.0.app.json --repo owner/repo --title "My App" --notes "<description>"`;
+   later versions: `gh release upload myapp myapp-1.1.0.knobapp myapp-1.1.0.app.json --repo owner/repo` (keep the old
+   versions' assets).
    The main list (Shyam-Sangeeth/KnobHub-Apps) takes suggestions as issues.
 
 Don't test actions with real side effects (system settings, messages, deletions, purchases) on the user's real data

@@ -39,29 +39,48 @@ repository and anyone can install and update them from Add apps.
 
 How Knob Hub reads a repository:
 
-- **Each release is one version of one app.** Tag it `<id>-v<version>`, for example `kitchentimer-v1.0.0`.
-- **Attach two files:** `<id>.knobapp` (the app) and `<id>.app.json` (a copy of its `app.json`, so the list can show
-  the name, icon, colour and version without downloading the app). The file names must be the app's `id` exactly:
-  that's how Knob Hub matches them up, and it refuses a download whose `app.json` has another id.
+- **Each app has one release**, tagged with the app's `id` (for example `kitchentimer`) and named after the app.
+  It holds every version of the app.
+- **Each version is two files:** `<id>-<version>.knobapp` (the app) and `<id>-<version>.app.json` (a copy of its
+  `app.json`, so the list can show the name, icon, colour and version without downloading the app), for example
+  `kitchentimer-1.0.0.knobapp` and `kitchentimer-1.0.0.app.json`. The names must start with the app's `id` exactly
+  and end with the same `version` as in `app.json`: that's how Knob Hub matches them up, and it refuses a download
+  whose `app.json` has another id.
+- **To publish a new version, add its two files to the app's release.** Keep the older versions' files there, so
+  people can go back to one by downloading it and using **Install from file...**.
 - **Drafts and pre-releases are left out.** Publish them as normal releases.
 - **The newest version of each app is listed.** People who have an older one see **Update**; updating keeps the app's
   settings and its place on the Home ring.
-- One repository can hold any number of apps.
+- One repository can hold any number of apps, one release each.
 
-With the [GitHub CLI](https://cli.github.com) (`gh`), logged in, publishing a version is:
+(Knob Hub also reads the older layout, one release per version tagged `<id>-v<version>` with files `<id>.knobapp`
+and `<id>.app.json`, so releases made that way keep working.)
+
+With the [GitHub CLI](https://cli.github.com) (`gh`), logged in, the first version creates the app's release:
 
 ```powershell
 cd C:\Dev\KitchenTimer
 dotnet build -c Release
-Copy-Item bin\Release\KitchenTimer.knobapp kitchentimer.knobapp
-Copy-Item app.json kitchentimer.app.json
-gh release create kitchentimer-v1.0.0 kitchentimer.knobapp kitchentimer.app.json `
-    --repo yourname/knob-apps --title "Kitchen Timer 1.0.0" --notes "A countdown timer: turn to set the minutes, press to start"
-Remove-Item kitchentimer.knobapp, kitchentimer.app.json
+Copy-Item bin\Release\KitchenTimer.knobapp kitchentimer-1.0.0.knobapp
+Copy-Item app.json kitchentimer-1.0.0.app.json
+gh release create kitchentimer kitchentimer-1.0.0.knobapp kitchentimer-1.0.0.app.json `
+    --repo yourname/knob-apps --title "Kitchen Timer" --notes "A countdown timer: turn to set the minutes, press to start"
+Remove-Item kitchentimer-1.0.0.knobapp, kitchentimer-1.0.0.app.json
 ```
 
-You can also create the release on GitHub's website (**Releases > Draft a new release**) and attach the two files
-there; just don't leave it as a draft.
+Every later version is added to it (here 1.1.0, after setting `version` to `1.1.0` in `app.json`):
+
+```powershell
+dotnet build -c Release
+Copy-Item bin\Release\KitchenTimer.knobapp kitchentimer-1.1.0.knobapp
+Copy-Item app.json kitchentimer-1.1.0.app.json
+gh release upload kitchentimer kitchentimer-1.1.0.knobapp kitchentimer-1.1.0.app.json --repo yourname/knob-apps
+Remove-Item kitchentimer-1.1.0.knobapp, kitchentimer-1.1.0.app.json
+```
+
+You can also do this on GitHub's website: create the release with **Releases > Draft a new release** (choose a new
+tag named after the app's `id`, and don't leave it as a draft), and add a version later by editing the release and
+attaching its two files.
 
 Put a README in the repository with what each app does and a screenshot or two, so people know what they're
 installing. Take screenshots of the knob with Knob Hub's preview, or the simulator.
@@ -90,5 +109,6 @@ there.
 ## For Knob Hub's own apps
 
 Apps in the Knob Hub repository (`hub/Plugins`) are published with `hub/Plugins/pack-release.ps1`. It builds every
-app there and creates a release in KnobHub-Apps for each version that isn't released yet (it needs `gh`, logged in).
+app there and adds each version that isn't released yet to its app's release in KnobHub-Apps, creating the release
+for a new app (it needs `gh`, logged in).
 Bump `version` in an app's `app.json` to publish an update, and update KnobHub-Apps' README and screenshots with it.
