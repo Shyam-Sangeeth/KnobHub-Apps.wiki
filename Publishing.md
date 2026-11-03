@@ -52,6 +52,9 @@ How Knob Hub reads a repository:
 - **The newest version of each app is listed.** People who have an older one see **Update**; updating keeps the app's
   settings and its place on the Home ring.
 - One repository can hold any number of apps, one release each.
+- **GitHub marks one release "Latest"**, normally the newest, and it can't be turned off. With several apps, you can
+  make a release that lists them (with no `.knobapp` in it, so Add apps ignores it), mark it Latest, and create
+  your apps' releases with `gh release create ... --latest=false`. KnobHub-Apps does this with its **All apps** release.
 
 (Knob Hub also reads the older layout, one release per version tagged `<id>-v<version>` with files `<id>.knobapp`
 and `<id>.app.json`, so releases made that way keep working.)
