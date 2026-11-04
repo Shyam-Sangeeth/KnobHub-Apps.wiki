@@ -137,6 +137,7 @@ public interface IKnobHost   // thread-safe; calls are marshalled to the UI thre
     void Update(string screen, object changes);      // patch the screen on show; ignored unless that screen is on show
     void Close();                                    // back to Home; Closed() follows. Ignored unless open
     void Toast(string text);                         // short message over anything, any time, wakes the screen
+    void KeepAwake(bool on);                         // screen stays on (no timeout/dim) while on; off when the app stops. 1.0.1+
     void Log(string message);                        // %LOCALAPPDATA%\KnobHub\knobhub.log, prefixed with the app name
     int Setting(string id);                          // chosen option index, clamped to the options
     int ScreenSize { get; }                          // 240, 360, or 480 (no knob: Knob Hub's preview)

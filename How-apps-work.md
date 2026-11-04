@@ -114,6 +114,7 @@ Your app reaches the knob through `Host` (an `IKnobHost`), set before `Start`. Y
 | `Update(screen, changes)` | Changes parts of the screen on show without rebuilding it. Ignored unless that screen is the one on show. See [Showing and updating screens](#showing-and-updating-screens) |
 | `Close()` | Closes the app: the knob goes back to Home, and `Closed` is called |
 | `Toast(text)` | Shows a short message for a few seconds over whatever the knob shows, even when your app isn't open. It wakes the knob's screen if it was off |
+| `KeepAwake(on)` | Keeps the knob's screen on while `on` is true: it doesn't time out or dim, even when your app isn't open (e.g. while a timer runs). Turn it off as soon as you can; Knob Hub turns it off when your app stops. Needs Knob Hub and Knob OS 1.0.1 |
 | `Log(message)` | Writes a line to Knob Hub's log (`%LOCALAPPDATA%\KnobHub\knobhub.log`), starting with your app's name |
 | `Setting(id)` | The chosen option's index of one of your [settings](#settings) |
 | `IsOpen` | Whether your app is on the knob's screen right now |

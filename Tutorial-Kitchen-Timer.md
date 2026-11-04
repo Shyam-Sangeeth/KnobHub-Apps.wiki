@@ -372,6 +372,9 @@ Build, install the new `.knobapp` (it replaces the old one), and open Kitchen Ti
 
 ## What's next
 
+- Keep the knob's screen on while the timer runs: call `Host.KeepAwake(true)` when it starts and
+  `Host.KeepAwake(false)` when it stops or finishes (see [The host](How-apps-work#the-host-talking-to-the-knob)). The Timer app in
+  KnobHub-Apps does this.
 - Show a list of presets with a [list screen](Screens#list), and move between two screens: see
   [Moving between screens](How-apps-work#moving-between-screens).
 - Give the app its own icon: [Icons and pictures](Icons-and-pictures#your-own-icons).
