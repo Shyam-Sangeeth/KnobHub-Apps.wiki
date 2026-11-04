@@ -8,29 +8,25 @@ need a knob: Knob Hub has a virtual one, the **live preview**.
 | Tool | Why | Where to get it |
 |---|---|---|
 | Windows 10 or 11 | Knob Hub is a Windows app | |
-| .NET 10 SDK | Builds Knob Hub and your app | https://dotnet.microsoft.com/download |
-| Git | Gets Knob Hub's source | https://git-scm.com |
-| PlatformIO Core | Builds Knob OS for Knob Hub's live preview | https://platformio.org/install/cli (installs to `%USERPROFILE%\.platformio`) |
-| 64-bit MinGW gcc | The compiler PlatformIO uses for the preview | e.g. https://winlibs.com; put its `bin` folder at `%USERPROFILE%\.mingw64\bin` |
+| Knob Hub | Runs your app, with a virtual knob | The installer in [Knob Hub's latest release](https://github.com/Shyam-Sangeeth/KnobHub/releases/latest) |
+| .NET 10 SDK | Builds your app | https://dotnet.microsoft.com/download |
+| Git | Gets Knob Hub's source, for its SDK | https://git-scm.com |
 | An editor | Writing C# | Visual Studio 2022, VS Code with the C# extension, or JetBrains Rider |
 
-PlatformIO and MinGW are only needed because Knob Hub builds the knob's live preview from Knob OS's source the first
-time you build it. You won't touch either again.
+## 2. Install Knob Hub and get its SDK
 
-## 2. Build and run Knob Hub
-
-There's no Knob Hub installer yet, so you build it from source. In a terminal:
+Run `KnobHub-<version>-x64.msi` from [Knob Hub's latest release](https://github.com/Shyam-Sangeeth/KnobHub/releases/latest).
+It installs Knob Hub and starts it. Then get Knob Hub's source, which has the SDK your app builds against:
 
 ```powershell
 cd C:\Dev
 git clone https://github.com/Shyam-Sangeeth/KnobHub.git
-cd KnobHub\hub
-dotnet build KnobHub\KnobHub.csproj
-KnobHub\bin\Debug\net10.0-windows10.0.19041.0\KnobHub.exe
 ```
 
 `C:\Dev` is only an example: any folder works, but keep your apps next to the `KnobHub` folder (the project file
-below finds Knob Hub's SDK there).
+below finds Knob Hub's SDK there). You don't need to build Knob Hub itself. If you want to (to change Knob Hub, or
+try a version that isn't released yet), see [Building and running](https://github.com/Shyam-Sangeeth/KnobHub#building-and-running)
+in its README: it also needs PlatformIO and MinGW, for the live preview.
 
 Knob Hub opens in the tray (the icon near the clock). Open its window: the **Knob** page shows the live preview, a
 virtual knob that runs the real Knob OS. Use it like a knob:
@@ -188,7 +184,7 @@ the old one at once, without a restart, and keeps the app's place on the Home ri
 
 | Problem | Fix |
 |---|---|
-| Building Knob Hub fails at `pio run -e preview` | PlatformIO or MinGW isn't where step 1 says. See [Troubleshooting](Troubleshooting#knob-hub-doesnt-build) |
+| Building Knob Hub from source fails at `pio run -e preview` | PlatformIO or MinGW isn't where Knob Hub's README says. See [Troubleshooting](Troubleshooting#knob-hub-doesnt-build) |
 | `The type or namespace name 'KnobHub' could not be found` | The `ProjectReference` path doesn't lead to `KnobHub\hub\KnobHub.Sdk\KnobHub.Sdk.csproj` |
 | "app.json needs ..." when installing | A required field is missing: see [app.json](How-apps-work#appjson) |
 | The Apps page says "Couldn't start: ..." | Usually `type` doesn't match your class's full name (namespace + class) |

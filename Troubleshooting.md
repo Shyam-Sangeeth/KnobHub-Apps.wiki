@@ -13,6 +13,8 @@ Start with Knob Hub's log, `%LOCALAPPDATA%\KnobHub\knobhub.log`: most problems a
 
 ## Knob Hub doesn't build
 
+Only if you build Knob Hub from source; the installer in its [latest release](https://github.com/Shyam-Sangeeth/KnobHub/releases/latest) needs none of this.
+
 | Message | Fix |
 |---|---|
 | An error from `pio.exe run -e preview`, or `pio.exe` not found | Building Knob Hub builds the knob's live preview with PlatformIO. Install PlatformIO Core so that `%USERPROFILE%\.platformio\penv\Scripts\pio.exe` exists |

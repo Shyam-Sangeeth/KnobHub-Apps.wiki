@@ -426,9 +426,9 @@ More examples: `hub/Plugins/Counter` (smallest), `hub/Plugins/Displays` (cards, 
    [Testing and debugging](Testing-and-debugging#trying-your-logic-without-knob-hub). Serialize with
    `JsonNamingPolicy.SnakeCaseLower` and `JsonIgnoreCondition.WhenWritingNull` to see the exact data the knob gets.
 3. **Install (a person does this, or you if you're allowed to drive the UI):** Knob Hub → Apps → Add apps →
-   Install from file... → the `.knobapp` → Yes. Reinstalling replaces it live. Knob Hub must be built from source:
-   `dotnet build KnobHub\hub\KnobHub\KnobHub.csproj` (needs PlatformIO at `%USERPROFILE%\.platformio` and MinGW gcc at
-   `%USERPROFILE%\.mingw64\bin`, for the knob preview), run `KnobHub\hub\KnobHub\bin\Debug\net10.0-windows10.0.19041.0\KnobHub.exe`.
+   Install from file... → the `.knobapp` → Yes. Reinstalling replaces it live. Knob Hub itself comes from the MSI in
+   https://github.com/Shyam-Sangeeth/KnobHub/releases/latest (installed to `C:\Program Files\Knob Hub`); the clone is
+   only for the SDK. Building Knob Hub from source instead needs PlatformIO and MinGW (see its README).
 4. **Check the log:** `%LOCALAPPDATA%\KnobHub\knobhub.log` (exceptions with stack traces, missing icons, `Host.Log`).
 5. **Publish** (only when asked): one GitHub release per app in a public repository, tagged with the app's `id`,
    not draft, not pre-release. Each version is two assets in it: `<id>-<version>.knobapp` and `<id>-<version>.app.json`
