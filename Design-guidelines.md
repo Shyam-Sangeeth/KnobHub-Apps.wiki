@@ -43,8 +43,10 @@ See [Screens](Screens) for each one.
 - **Turning feels instant**: dials, controls and media move the value on the knob right away. Apply the change and
   send the real value back, so the screen ends up showing what actually happened.
 - **Mark the current choice** with `Selected` (a tick on a list row, a green tick on a card).
-- **Show work in progress** for anything that takes more than a moment: `Busy` on a tile, a toast such as
-  "Starting AudioDesk...", or a label that says what's happening.
+- **Show work in progress** for anything that takes more than a moment: `Busy` on the screen (a spinner over it
+  that blocks everything but Back, while nothing else should be started), `Busy` on a tile, a toast such as
+  "Starting AudioDesk...", or a label that says what's happening. Don't leave a screen busy for ever: give up after
+  a few seconds if the answer never comes.
 - **Follow changes made elsewhere** while the app is open: if the user changes the thing from the PC, the knob
   should show it. Poll or listen for changes, and update only when something changed.
 

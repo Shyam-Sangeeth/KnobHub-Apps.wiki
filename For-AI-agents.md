@@ -176,6 +176,9 @@ start: <message>"; `Open`/`Input`/`Closed` → logged with stack trace + knob to
 
 All are `KnobScreen` subclasses in `Screens.cs`. Serialized with snake_case names, nulls omitted. Values 0-100.
 Every screen reports `back` (long press or swipe right). "Local" means the knob changes it on screen before reporting.
+Every screen also has `Busy` bool (`busy`): a spinner over the dimmed screen; the knob reports only `back` while it's
+on. Set it in `Show` or `Update(screen, new { busy = true })`, clear it with `new { busy = false }`; a newly shown
+screen isn't busy unless it says so.
 
 | Screen (template) | Properties (type) | Input reported | Update notes |
 |---|---|---|---|

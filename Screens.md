@@ -42,6 +42,10 @@ knobs with a motor, and colours the knob's LEDs from it. You never position or s
 - **In code**, set the C# properties. **In `Host.Update`** with an anonymous object, use the snake_case names in the
   tables (`TrackColor` → `track_color`).
 - **Values** (`Value`) are 0 to 100.
+- **Busy** (`busy`, any screen): while something is under way (switching a device, waiting for another program), set
+  `Busy = true`. The screen dims and a spinner turns over it, and the knob ignores turns, presses and taps; only
+  Back gets through. Send `new { busy = false }` with `Host.Update` when it's done. A screen you show isn't busy
+  unless it says so. For one tile among others that stay usable, use the tile's own `Busy` instead (see [Tiles](#tiles)).
 
 ---
 
