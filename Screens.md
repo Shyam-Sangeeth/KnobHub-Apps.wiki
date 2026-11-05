@@ -56,8 +56,10 @@ knobs with a motor, and colours the knob's LEDs from it. You never position or s
 One big value on a 270° arc, with an optional live meter, a button and a hint.
 
 **Turning** changes the value by 2 per click on the screen right away and reports `Rotate` (+1/-1). Turning also
-clears `Muted` on screen, like turning a volume knob up from mute. **Pressing** toggles `Muted` on screen and reports
-`Press` (item `""`). **Tapping the button** reports `Tap` with the button's id.
+clears `Muted` on screen, like turning a volume knob up from mute. **Pressing** changes it on screen right away: a
+dial that `Mutes` (a volume) switches between "Muted" and its value, and any other goes to `Min` (0 shows "Off") and
+back to 100, like a brightness. It reports `Press` (item `""`) with the new state as `Delta`: 1 muted or 0 not, or the
+new value. **Tapping the button** reports `Tap` with the button's id.
 
 | Property | JSON | Type | What it is |
 |---|---|---|---|
@@ -65,9 +67,12 @@ clears `Muted` on screen, like turning a volume knob up from mute. **Pressing** 
 | `Icon` | `icon` | icon name | Above the label |
 | `Color` | `color` | colour | The arc and the icon |
 | `Value` | `value` | 0-100 | The value and the arc |
+| `Min` | `min` | 0-100 | The lowest value turning and pressing go to, e.g. 5 for a screen that should stay readable; 0 if not set |
 | `Unit` | `unit` | text | After the value; `"%"` if not set |
 | `Level` | `level` | 0-1 | A live meter inside the arc (e.g. the sound level); leave it null for none |
 | `Muted` | `muted` | bool | The arc greys out and the value says "Muted" |
+| `Mutes` | `mutes` | bool | Pressing mutes and unmutes, e.g. a volume, instead of going to `Min` and 100. Knob OS 1.0.2 and earlier always mute on a press |
+| `OffText` | `off_text` | text | Shown instead of the value while muted or at 0, e.g. "Lights off"; "Muted" or "Off" if not set. A word too wide for the big font is drawn smaller |
 | `Button` | `button` | `DialButton(Id, Label)` | A button under the value, e.g. the output device. To hide it with an update, send `new { button = false }` |
 | `Hint` | `hint` | text | A small line at the bottom, e.g. "Press to mute" |
 
@@ -75,7 +80,7 @@ clears `Muted` on screen, like turning a volume knob up from mute. **Pressing** 
 Host.Show("volume", new DialScreen
 {
     Label = "VOLUME", Icon = "speaker", Color = "#4CC2FF", Value = 64,
-    Button = new DialButton("device", "Speakers"), Hint = "Press to mute",
+    Mutes = true, Button = new DialButton("device", "Speakers"), Hint = "Press to mute",
 });
 
 // On Rotate: apply it, then show the real value.
@@ -162,8 +167,10 @@ Rows, three at a time, with the position ("2 / 5") under them.
 | `Detail` | A smaller second line under the label |
 | `Icon` | A small icon before the label |
 | `Selected` | The current choice: shown with a tick on the right |
-| `Value` | Text on the right, e.g. "30 s" or "On" |
+| `Value` | The row's setting, e.g. "30 s" or "On", in a second line under the label (before the detail when there's both: "30 s · Saves power") |
 | `Danger` | Red text, for something destructive like "Delete" |
+
+A line too long for its row scrolls while the row is highlighted, and ends in "…" on the other rows.
 
 **Focus after an update:** an update that sends `items` moves the highlight to the selected row (or to `focus`, if
 sent); with no selected row it stays at the same position. Send `focus` with the update to keep it on a particular
@@ -282,7 +289,7 @@ tapping reports `Press` with the item's id. Nothing is reported when there are n
 | `EmptyText` | `empty_text` | text | Shown when there are no items |
 
 `Card(Id, Label, Icon, Color, Detail, Selected)`: `Detail` is a smaller line under the name; `Selected` puts the
-green tick on the icon. Long names get a smaller font, then are shortened.
+green tick on the icon. Long names get a smaller font, then scroll.
 
 ```csharp
 Host.Show("displays", new CardsScreen
@@ -302,8 +309,8 @@ Host.Show("displays", new CardsScreen
 What's playing: the title, the artist, the source, album art, a progress arc round the edge and playback buttons.
 
 **Turning** seeks 5 s per click (the knob moves the position right away) and reports `Rotate` (+1/-1).
-**Pressing**, tapping the art or the play button reports `Tap` with item `"play"`; the other buttons and swipes report
-`Tap` with `"previous"` or `"next"`. While `Playing` is true, the knob moves the position on by itself, so you don't
+**Pressing** or tapping the play button reports `Tap` with item `"play"`; the other buttons report `Tap` with
+`"previous"` or `"next"`. While `Playing` is true, the knob moves the position on by itself, so you don't
 need to send it every second.
 
 | Property | JSON | Type | What it is |

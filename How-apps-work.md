@@ -248,6 +248,7 @@ public sealed class RoomsApp : KnobHub.Sdk.KnobApp
             case (Rooms, InputKind.Press): _room = input.Item; ShowRoom(); break;  // a row: open it
             case (Room, InputKind.Back): ShowRooms(); break;                       // deeper: one screen up
             case (Room, InputKind.Rotate): /* change the room's brightness */ break;
+            case (Room, InputKind.Press): /* the knob went to 0 (off) or 100: input.Delta */ break;
         }
     }
 

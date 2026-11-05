@@ -214,7 +214,7 @@ Go through these in the preview (and on a knob, if you have one):
       the log, nothing keeps running twice.
 - [ ] **Restart Knob Hub** with the app installed: it starts and works.
 - [ ] **The log is clean**: no exceptions, no missing icons, no line written many times a second.
-- [ ] **Long texts** (a long device name, a long title) fit or are shortened sensibly.
+- [ ] **Long texts** (a long device name, a long title) fit or scroll sensibly (a list scrolls only the highlighted row).
 - [ ] **Your settings** (if any) change what they should, right away.
 - [ ] **`version` in `app.json`** is higher than the last one you published.
 
