@@ -260,6 +260,8 @@ itself, so update it.
 | `Color` | `color` | colour | The fill |
 | `TrackColor` | `track_color` | colour | The ring under the fill (e.g. the colour of the lap before); `""` goes back to the dark track |
 | `Label` | `label` | text | Small, above the text |
+| `Colors` | `colors` | list of colours | A colour wheel as the fill, instead of `Color` (Knob OS 1.0.7 and later); `[]` goes back to `Color` |
+| `Spin` | `spin` | seconds | How long the colour wheel takes to go once round: more than 0 clockwise, less than 0 anticlockwise, 0 still |
 
 Text made only of digits and ` %+,-./:` uses large number fonts, so `"25"`, `"4:59"` or `"-3.5"` come out very big.
 Other text is drawn in the normal font, as big as fits.
@@ -267,6 +269,25 @@ Other text is drawn in the normal font, as big as fits.
 ```csharp
 Host.Show("count", new RingScreen { Text = "25", Value = 25, Color = "#38BDF8", Label = "Laps" });
 Host.Update("count", new { text = "26", value = 30 });
+```
+
+<img src="images/screen-ring-wheel.png" width="180" align="right" />
+
+**A colour wheel.** `Colors` spreads its colours evenly round the ring, clockwise from the top, each blending into the
+next and the last back into the first; the fill shows the part of the wheel it covers. With `Spin` the wheel turns
+(it stands still while the busy spinner shows and while the knob's screen is off). Knobs older than Knob OS 1.0.7
+ignore both and show `Color`, so send that too. The `Colors` and `Spin` properties are in the SDK from Knob Hub
+1.0.8; on an older Knob Hub, setting them stops your app. To run there too, send them as data in an update
+instead: `Host.Update("lights", new { colors = new[] { "#FF3B30", "#34C759", "#3478F6" }, spin = 10 })`.
+
+```csharp
+Host.Show("lights", new RingScreen
+{
+    Text = "ON", Value = 100, Color = "#F5B83D", Label = "LIGHTS",
+    Colors = ["#FF3B30", "#FFCC00", "#34C759", "#00C7FF", "#3478F6", "#AF52DE"],
+    Spin = 10,  // once round every 10 seconds
+});
+Host.Update("lights", new { colors = Array.Empty<string>(), text = "OFF", value = 0 });  // back to Color
 ```
 
 ---
