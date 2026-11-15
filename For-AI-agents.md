@@ -414,7 +414,8 @@ public sealed class TimerApp : KnobHub.Sdk.KnobApp
 ```
 
 More examples: `hub/Plugins/Counter` (smallest), `hub/Plugins/Displays` (cards, polling, Win32 interop, slow work),
-`hub/Plugins/AudioDesk` (several screens, tiles, controls, embedded PNG icons, a setting, an external program).
+`hub/Plugins/AudioDesk` (several screens, tiles, controls, embedded PNG icons, a setting, an external program),
+`hub/Plugins/Screen` (a press that toggles, a busy spinner until Windows confirms, a Windows callback on another thread).
 
 ## 9. Build, verify, install, publish
 

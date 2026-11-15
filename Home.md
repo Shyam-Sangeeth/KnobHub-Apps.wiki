@@ -70,6 +70,7 @@ All in the [Knob Hub repository](https://github.com/Shyam-Sangeeth/KnobHub/tree/
 | Counter | The smallest complete app: one ring screen, turning, back | [`hub/Plugins/Counter`](https://github.com/Shyam-Sangeeth/KnobHub/tree/main/hub/Plugins/Counter) |
 | Displays | Cards, a timer that follows changes, slow work off the UI thread, Windows APIs | [`hub/Plugins/Displays`](https://github.com/Shyam-Sangeeth/KnobHub/tree/main/hub/Plugins/Displays) |
 | AudioDesk | Several screens, tiles and controls, own icons from PNGs, a setting, talking to another program | [`hub/Plugins/AudioDesk`](https://github.com/Shyam-Sangeeth/KnobHub/tree/main/hub/Plugins/AudioDesk) |
+| Screen | A press that toggles, a busy spinner until Windows confirms, news from Windows through a callback on its own thread | [`hub/Plugins/Screen`](https://github.com/Shyam-Sangeeth/KnobHub/tree/main/hub/Plugins/Screen) |
 | Kitchen Timer | The tutorial's app: a background timer, a message, a setting | [Tutorial: Kitchen Timer](Tutorial-Kitchen-Timer) |
 
 ## Quick reference
