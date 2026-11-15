@@ -208,6 +208,20 @@ item list. You can pass:
 
 Lists of things (`items`, `pills`, a picker's `options`) are always replaced as a whole: send the full list.
 
+**Fields newer than the user's Knob Hub.** Your app is built against the SDK you have, but runs on the Knob Hub the
+user has installed. If you set a screen property that their Knob Hub's SDK doesn't have yet (for example
+`RingScreen.Colors`, new in Knob Hub 1.0.8), .NET can't find it and your app stops with a `MissingMethodException`.
+To use a new field and still run on older Knob Hubs, leave the property alone and send the field as data: an
+anonymous object with the snake_case name goes to the knob on any Knob Hub, and a knob that doesn't know the field
+ignores it.
+
+```csharp
+Host.Show("lights", new RingScreen { Text = "ON", Value = 100, Color = "#F5B83D" });
+Host.Update("lights", new { colors = new[] { "#FF3B30", "#34C759", "#3478F6" }, spin = 10 });
+```
+
+[Screens](Screens) says which Knob Hub and Knob OS each newer field needs.
+
 Updates are cheap but not free (each is a message to the knob). Send one when something changed, not on a fast timer
 "just in case"; compare with what's on show first, as the Displays app does.
 

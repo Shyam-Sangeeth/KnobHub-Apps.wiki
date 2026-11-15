@@ -61,6 +61,7 @@ The app is installed, but Knob Hub couldn't create or start it. The message afte
 |---|---|
 | The app isn't on the Home ring | It's turned off, or failed to start: look at its row on the Apps page |
 | The knob stays on "Opening..." | `Open` didn't call `Host.Show`, or threw before it did (look in the log) |
+| "*Your app* ran into a problem" with `MissingMethodException` in the log | Your app sets a screen property the installed Knob Hub's SDK doesn't have yet (e.g. `RingScreen.Colors` on Knob Hub 1.0.7). Update Knob Hub, or send that field as data with `Host.Update` (see [Fields newer than the user's Knob Hub](How-apps-work#showing-and-updating-screens)) |
 | "*Your app* ran into a problem" | `Open`, `Input` or `Closed` threw. The log has the exception and its stack trace (add your `.pdb` for [line numbers](Testing-and-debugging#line-numbers-in-errors)) |
 | "That app isn't available" | The app was opened on the knob but isn't running in Knob Hub (turned off, failed to start, or removed) |
 | Long press does nothing | Your `Input` doesn't handle `InputKind.Back`. On the first screen call `Host.Close()`; on others show the screen above |
